@@ -1,0 +1,6 @@
+name: claude
+tasks: tasks.yaml
+models: ["anthropic:claude-opus-5-5"]
+repeats: 1
+max_steps: 15
+screenshots: false

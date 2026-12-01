@@ -1,0 +1,6 @@
+name: local-models
+tasks: tasks.yaml
+models: ["ollama:qwen2.5:3b", "ollama:qwen2.5:7b"]
+repeats: 1
+max_steps: 15
+screenshots: false

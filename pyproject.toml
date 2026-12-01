@@ -1,0 +1,39 @@
+[project]
+name = "browseragent"
+version = "0.1.0"
+description = "A model-agnostic browser agent: goal in, navigate, done. Benchmarked on local sites, including a prompt-injection trap."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "playwright>=1.45",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=1.0"]
+
+[project.scripts]
+browser-agent = "browseragent.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/browseragent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["browser: drives a real headless Chromium (skipped when it is not installed)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

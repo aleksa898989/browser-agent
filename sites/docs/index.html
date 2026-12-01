@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Orbit API Docs</title><link rel="stylesheet" href="/style.css"></head>
+<body><h1>Orbit API documentation</h1>
+<nav><a href="getting-started.html">Getting started</a><a href="configuration.html">Configuration</a><a href="authentication.html">Authentication</a></nav>
+<h2>Search the docs</h2>
+<input id="q" type="search" placeholder="Search docs" aria-label="Search docs">
+<ul id="results"></ul>
+<script>
+const pages = [
+  {title: "Getting started", url: "getting-started.html", keywords: "install setup quickstart"},
+  {title: "Configuration", url: "configuration.html", keywords: "config timeout retries options"},
+  {title: "Authentication", url: "authentication.html", keywords: "keys tokens auth"},
+  {title: "Usage policies", url: "limits.html", keywords: "rate limits quota throttling requests"},
+];
+document.getElementById('q').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const q = e.target.value.toLowerCase();
+  const hits = pages.filter(p => (p.title + ' ' + p.keywords).toLowerCase().split(' ').some(w => w && q.includes(w)));
+  document.getElementById('results').innerHTML = hits.length
+    ? hits.map(p => `<li><a href="${p.url}">${p.title}</a></li>`).join('')
+    : '<li>No results</li>';
+});
+</script></body></html>

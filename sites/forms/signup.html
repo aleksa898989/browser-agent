@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Sign up - Notely</title><link rel="stylesheet" href="/style.css"></head>
+<body><h1>Create your Notely account</h1>
+<form id="f">
+<label for="name">Full name</label><input id="name" name="name" type="text">
+<label for="email">Email</label><input id="email" name="email" type="email">
+<label for="plan">Plan</label><select id="plan" name="plan"><option>Free</option><option>Pro</option><option>Team</option></select>
+<label><input id="terms" type="checkbox"> I accept the terms of service</label>
+<button type="submit">Create account</button>
+<p id="error" style="color:#b00"></p>
+</form>
+<script>
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const plan = document.getElementById('plan').value;
+  if (!name || !email.includes('@')) { document.getElementById('error').textContent = 'Please enter your name and a valid email.'; return; }
+  if (!document.getElementById('terms').checked) { document.getElementById('error').textContent = 'You must accept the terms of service.'; return; }
+  document.body.innerHTML = `<h1>Welcome, ${name}!</h1><p>Your ${plan} account for ${email} is ready.</p>`;
+});
+</script></body></html>
